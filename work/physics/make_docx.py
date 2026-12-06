@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Convert the same HTML fragments into an editable DOCX mirroring the PDF."""
-import glob, os, re
+import glob, json, os, re
 from html.parser import HTMLParser
 
 from docx import Document
@@ -12,6 +12,7 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+FIG_DIR = os.path.join(HERE, "figs")
 BLUE = RGBColor(0x0D, 0x1B, 0x6B)
 HEADER = "instagram --- @ssc.motivation.wala"
 FOOTER = "For Study Notes of Government Jobs, message on WhatsApp 7742999459"
@@ -240,6 +241,29 @@ def walk(doc, node, list_style=None):
             continue
 
 
+def add_figures(doc, names, per_row=2, width_cm=7.4):
+    if not names:
+        return
+    rows = [names[i:i + per_row] for i in range(0, len(names), per_row)]
+    table = doc.add_table(rows=len(rows), cols=per_row)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    for r_i, row in enumerate(rows):
+        for c_i in range(per_row):
+            cell = table.rows[r_i].cells[c_i]
+            cell.text = ""
+            par = cell.paragraphs[0]
+            par.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            if c_i < len(row):
+                run = par.add_run()
+                run.add_picture(os.path.join(FIG_DIR, row[c_i]), width=Cm(width_cm))
+    cap = doc.add_paragraph()
+    cap.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    r = cap.add_run("Figures reproduced from the original Hindi page")
+    r.italic = True
+    r.font.size = Pt(8)
+    r.font.color.rgb = RGBColor(0x55, 0x55, 0x55)
+
+
 def build(out_path):
     doc = Document()
     style_doc(doc)
@@ -268,10 +292,17 @@ def build(out_path):
         rr.font.size = Pt(size)
         rr.font.color.rgb = RGBColor(0x33, 0x33, 0x33)
 
+    manifest = {}
+    man_path = os.path.join(FIG_DIR, "manifest.json")
+    if os.path.exists(man_path):
+        manifest = {int(k): v for k, v in json.load(open(man_path)).items()}
+
     for f in sorted(glob.glob(os.path.join(HERE, "parts", "p*.html"))):
         doc.add_page_break()
         root = parse(open(f, encoding="utf-8").read())
         walk(doc, root)
+        page_no = int(os.path.basename(f)[1:3])
+        add_figures(doc, manifest.get(page_no, [])[:4])
 
     doc.core_properties.title = "Physics - SSC Complete Notes (English)"
     doc.core_properties.author = "Translated from the Hindi original"

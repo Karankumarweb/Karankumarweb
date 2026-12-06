@@ -1,0 +1,24 @@
+<h1 style="font-size:19pt;">PHYSICS</h1>
+<h2 style="text-align:center;">Index</h2>
+<table class="t3 idx">
+<thead><tr><th style="width:12%">No.</th><th style="width:74%">Chapter</th><th style="width:14%">Page</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>Physical Quantities and Units</td><td class="c">{{P3}}</td></tr>
+<tr><td class="c">2</td><td>Motion</td><td class="c">{{P6}}</td></tr>
+<tr><td class="c">3</td><td>Force and Laws</td><td class="c">{{P9}}</td></tr>
+<tr><td class="c">4</td><td>Work, Energy and Power</td><td class="c">{{P10}}</td></tr>
+<tr><td class="c">5</td><td>Gravitation</td><td class="c">{{P13}}</td></tr>
+<tr><td class="c">6</td><td>Pressure</td><td class="c">{{P15}}</td></tr>
+<tr><td class="c">7</td><td>Friction</td><td class="c">{{P17}}</td></tr>
+<tr><td class="c">8</td><td>Simple Harmonic Motion</td><td class="c">{{P18}}</td></tr>
+<tr><td class="c">9</td><td>Wave and Sound</td><td class="c">{{P19}}</td></tr>
+<tr><td class="c">10</td><td>Light</td><td class="c">{{P22}}</td></tr>
+<tr><td class="c">11</td><td>Heat</td><td class="c">{{P28}}</td></tr>
+<tr><td class="c">12</td><td>Electricity</td><td class="c">{{P31}}</td></tr>
+<tr><td class="c">13</td><td>Magnetism</td><td class="c">{{P35}}</td></tr>
+<tr><td class="c">14</td><td>Modern Physics</td><td class="c">{{P38}}</td></tr>
+<tr><td class="c">15</td><td>Important Inventions and Inventors</td><td class="c">{{P41}}</td></tr>
+<tr><td class="c">16</td><td>Scientific Instruments</td><td class="c">{{P44}}</td></tr>
+<tr><td class="c">17</td><td>Important One-Liners</td><td class="c">{{P47}}</td></tr>
+</tbody></table>
+<p class="cap">Source : instagram &mdash; @ssc.motivation.wala &nbsp;&middot;&nbsp; English translation of the original Hindi notes</p>
